@@ -1,0 +1,456 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CONGRATULATIONS! Win $100,000!</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Base styling and mobile touch optimization */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #065f46 0%, #022c22 65%, #011a14 100%);
+            color: #ffffff;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+
+        /* Floating money background animation */
+        .money-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-item {
+            position: absolute;
+            top: -10%;
+            user-select: none;
+            opacity: 0.75;
+            animation: fall linear infinite;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.35));
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.9);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.85;
+            }
+            90% {
+                opacity: 0.85;
+            }
+            100% {
+                transform: translateY(115vh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Gold metallic text effect */
+        .gold-text {
+            background: linear-gradient(180deg, #fef08a 0%, #facc15 45%, #d97706 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 3px 10px rgba(250, 204, 21, 0.35));
+        }
+
+        /* Pulsing CTA button */
+        @keyframes pulseGlow {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 20px rgba(250, 204, 21, 0.6), 0 8px 25px rgba(0, 0, 0, 0.4);
+            }
+            50% {
+                transform: scale(1.04);
+                box-shadow: 0 0 38px rgba(250, 204, 21, 0.95), 0 12px 30px rgba(0, 0, 0, 0.5);
+            }
+        }
+
+        .btn-pulse {
+            animation: pulseGlow 1.6s ease-in-out infinite;
+        }
+
+        /* Evasive input smooth springy jump */
+        #evasive-wrapper {
+            position: fixed;
+            z-index: 40;
+            transition: left 0.16s cubic-bezier(0.22, 1.4, 0.36, 1),
+                        top 0.16s cubic-bezier(0.22, 1.4, 0.36, 1),
+                        transform 0.16s ease;
+            touch-action: none;
+            user-select: none;
+        }
+
+        /* Taunt pop animation */
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0.5; }
+            60% { transform: scale(1.06); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .taunt-pop {
+            animation: popIn 0.25s ease-out;
+        }
+
+        /* Screen transitions */
+        .screen {
+            display: none;
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            min-height: 100dvh;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Animated Floating Money / Gold Background -->
+    <div id="money-bg" class="money-bg" aria-hidden="true"></div>
+
+    <!-- ========================================== -->
+    <!-- SCREEN 0: FLASHY LANDING HOOK              -->
+    <!-- ========================================== -->
+    <main id="screen-landing" class="screen active flex-col items-center justify-center p-5 text-center">
+        <div class="w-full max-w-md bg-emerald-950/80 backdrop-blur-md border-2 border-amber-400/70 rounded-3xl p-6 sm:p-8 shadow-2xl">
+            <!-- Top Badge -->
+            <div class="inline-flex items-center gap-2 bg-amber-400/20 border border-amber-400/60 text-amber-300 text-xs font-extrabold uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+                Verified Mega Giveaway
+            </div>
+
+            <!-- Rich Money SVG Visual -->
+            <div class="flex justify-center mb-3">
+                <svg class="w-24 h-24 drop-shadow-[0_8px_16px_rgba(250,204,21,0.4)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="60" cy="60" r="54" fill="url(#coinGrad)" stroke="#FEF08A" stroke-width="4"/>
+                    <circle cx="60" cy="60" r="44" stroke="#B45309" stroke-width="2" stroke-dasharray="6 4"/>
+                    <text x="60" y="75" text-anchor="middle" fill="#78350F" font-size="48" font-weight="900" font-family="Inter, sans-serif">$</text>
+                    <defs>
+                        <linearGradient id="coinGrad" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FEF08A"/>
+                            <stop offset="0.5" stop-color="#FACC15"/>
+                            <stop offset="1" stop-color="#D97706"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="text-2xl sm:text-3xl font-black tracking-tight uppercase mb-1 text-amber-200">
+                CONGRATULATIONS!
+            </h1>
+            <p class="text-lg sm:text-xl font-extrabold text-white mb-2">
+                Get a Chance to Win
+            </p>
+            <div class="text-5xl sm:text-6xl font-black gold-text tracking-tight mb-4">
+                $100,000!
+            </div>
+
+            <p class="text-emerald-200 text-sm mb-5">
+                You have been randomly selected for our instant cash prize draw. Complete 2 quick verification steps to claim!
+            </p>
+
+            <!-- Fake Countdown Timer -->
+            <div class="bg-black/40 border border-emerald-700/80 rounded-2xl p-3 mb-6">
+                <p class="text-[11px] uppercase tracking-wider text-emerald-300 font-semibold mb-1">
+                    Offer Expires In
+                </p>
+                <div id="countdown-timer" class="text-2xl font-mono font-black text-amber-400 tracking-widest">
+                    04:59
+                </div>
+            </div>
+
+            <!-- Pulsing Enter Button -->
+            <button
+                id="btn-enter"
+                type="button"
+                class="btn-pulse w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 text-emerald-950 font-black text-xl uppercase tracking-wide cursor-pointer active:scale-95 transition"
+            >
+                ENTER TO CLAIM 💰
+            </button>
+
+            <p class="text-[11px] text-emerald-400/70 mt-4">
+                100% Free Entry • Instant Verification Required
+            </p>
+        </div>
+    </main>
+
+    <!-- ========================================== -->
+    <!-- SCREEN 1: ANNOYING 2026 CALENDAR (AGE/DOB) -->
+    <!-- ========================================== -->
+    <section id="screen-dob" class="screen flex-col items-center justify-center p-4">
+        <div class="w-full max-w-md bg-emerald-950/90 backdrop-blur-md border-2 border-amber-400/60 rounded-3xl p-5 sm:p-6 shadow-2xl">
+            <!-- Step Indicator -->
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 px-3 py-1 rounded-full">
+                    Step 1 of 2
+                </span>
+                <span class="text-xs font-semibold text-emerald-300">
+                    Prize: $100,000
+                </span>
+            </div>
+
+            <h2 class="text-xl sm:text-2xl font-extrabold text-white mb-1">
+                Verify Your Age
+            </h2>
+            <p class="text-sm text-emerald-200 mb-3">
+                Select your Date of Birth to continue.
+            </p>
+
+            <!-- Funny Instruction Note -->
+            <div class="bg-amber-500/15 border border-amber-400/40 rounded-xl p-2.5 mb-4 text-xs text-amber-200 flex items-start gap-2">
+                <span class="text-base leading-none">📅</span>
+                <span>
+                    <strong>Note:</strong> Year dropdown is disabled for security. Please scroll back to your birth year using the month arrows!
+                </span>
+            </div>
+
+            <!-- Custom Calendar Widget (Starts Dec 2026, Month Arrows ONLY) -->
+            <div class="bg-emerald-900/70 border border-emerald-700 rounded-2xl p-3.5 mb-4">
+                <!-- Month Navigation -->
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <button
+                        id="btn-prev-month"
+                        type="button"
+                        class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-amber-300 font-bold text-xs sm:text-sm transition"
+                    >
+                        &lt; Prev
+                    </button>
+                    <div id="calendar-month-year" class="text-base sm:text-lg font-extrabold text-white text-center">
+                        December 2026
+                    </div>
+                    <button
+                        id="btn-next-month"
+                        type="button"
+                        class="px-3 py-2 rounded-xl bg-emerald-800 hover:bg-emerald-700 active:scale-95 text-amber-300 font-bold text-xs sm:text-sm transition"
+                    >
+                        Next &gt;
+                    </button>
+                </div>
+
+                <!-- Weekday Headers -->
+                <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-emerald-400 uppercase mb-2">
+                    <div>Su</div>
+                    <div>Mo</div>
+                    <div>Tu</div>
+                    <div>We</div>
+                    <div>Th</div>
+                    <div>Fr</div>
+                    <div>Sa</div>
+                </div>
+
+                <!-- Calendar Days Grid -->
+                <div id="calendar-grid" class="grid grid-cols-7 gap-1 text-center">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Selected Date Display & Click Counter Gag -->
+            <div class="flex items-center justify-between text-xs text-emerald-300 mb-4 px-1">
+                <span id="selected-date-label">Selected: <strong class="text-white">None</strong></span>
+                <span id="month-clicks-label" class="text-amber-300/80 hidden">Clicks: 0</span>
+            </div>
+
+            <!-- Confirm Date Button -->
+            <button
+                id="btn-confirm-dob"
+                type="button"
+                disabled
+                class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-amber-300 to-amber-500 text-emerald-950 font-black text-base uppercase tracking-wide transition disabled:opacity-40 disabled:cursor-not-allowed active:scale-95"
+            >
+                Confirm Date &amp; Continue →
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- SCREEN 2: EVASIVE NAME INPUT PRANK         -->
+    <!-- ========================================== -->
+    <section id="screen-name" class="screen flex-col items-center justify-start p-4 overflow-hidden h-[100dvh]">
+        <!-- Top HUD -->
+        <div id="prank-hud" class="w-full max-w-md bg-emerald-950/90 backdrop-blur-md border-2 border-amber-400/60 rounded-3xl p-4 sm:p-5 shadow-2xl text-center relative z-20">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 px-3 py-1 rounded-full">
+                    Final Step!
+                </span>
+                <span id="attempts-counter" class="text-xs font-black uppercase bg-rose-500/25 border border-rose-400/60 text-rose-200 px-3 py-1 rounded-full">
+                    Attempts: 0
+                </span>
+            </div>
+
+            <h2 class="text-lg sm:text-xl font-black text-white leading-tight mb-1">
+                Enter Your Full Name to Claim <span class="gold-text">$100,000</span>
+            </h2>
+
+            <!-- Escalating Taunt Banner -->
+            <div id="taunt-box" class="mt-2.5 py-2 px-3 rounded-xl bg-black/40 border border-emerald-700/80 text-sm font-bold text-amber-300 min-h-[40px] flex items-center justify-center">
+                Just tap the box below and type your name! 👇
+            </div>
+        </div>
+
+        <!-- The Evasive Input Box (Moves anywhere inside viewport) -->
+        <div id="evasive-wrapper" class="w-[270px] sm:w-[300px]">
+            <div class="bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-500 p-1 rounded-2xl shadow-[0_10px_30px_rgba(250,204,21,0.45)]">
+                <input
+                    id="evasive-input"
+                    type="text"
+                    autocomplete="off"
+                    readonly
+                    placeholder="Tap here to enter your name..."
+                    class="w-full px-4 py-3.5 rounded-xl bg-emerald-950 text-white placeholder-amber-200/80 font-bold text-sm sm:text-base outline-none cursor-pointer text-center"
+                />
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =========================================================
+             * 1. FLOATING MONEY BACKGROUND GENERATOR
+             * ========================================================= */
+            function initFloatingMoney() {
+                const container = document.getElementById('money-bg');
+                const symbols = ['💵', '💰', '🪙', '💎', '✨', '🤑'];
+                const count = 18;
+
+                for (let i = 0; i < count; i++) {
+                    const el = document.createElement('span');
+                    el.className = 'floating-item';
+                    el.textContent = symbols[i % symbols.length];
+                    el.style.left = Math.random() * 95 + 'vw';
+                    el.style.fontSize = (20 + Math.random() * 22) + 'px';
+                    el.style.animationDuration = (5 + Math.random() * 7) + 's';
+                    el.style.animationDelay = (-Math.random() * 10) + 's';
+                    container.appendChild(el);
+                }
+            }
+
+            /* =========================================================
+             * 2. FAKE COUNTDOWN TIMER (LANDING SCREEN)
+             * ========================================================= */
+            function initCountdown() {
+                const timerEl = document.getElementById('countdown-timer');
+                let totalSeconds = 4 * 60 + 59; // 04:59
+
+                setInterval(() => {
+                    if (totalSeconds > 1) {
+                        totalSeconds--;
+                    } else {
+                        totalSeconds = 59; // Never actually expires
+                    }
+                    const mins = String(Math.floor(totalSeconds / 60)).padStart(2, '0');
+                    const secs = String(totalSeconds % 60).padStart(2, '0');
+                    timerEl.textContent = `${mins}:${secs}`;
+                }, 1000);
+            }
+
+            /* =========================================================
+             * 3. SCREEN NAVIGATION
+             * ========================================================= */
+            const screens = {
+                landing: document.getElementById('screen-landing'),
+                dob: document.getElementById('screen-dob'),
+                name: document.getElementById('screen-name')
+            };
+
+            function showScreen(name) {
+                Object.values(screens).forEach(s => s.classList.remove('active'));
+                screens[name].classList.add('active');
+                window.scrollTo(0, 0);
+
+                if (name === 'name') {
+                    // Lock body scroll during the dodging prank
+                    document.body.style.overflow = 'hidden';
+                    centerEvasiveInput();
+                } else {
+                    document.body.style.overflow = '';
+                }
+            }
+
+            document.getElementById('btn-enter').addEventListener('click', () => {
+                showScreen('dob');
+            });
+
+            /* =========================================================
+             * 4. STEP 1: ANNOYING DECEMBER 2026 CALENDAR
+             * ========================================================= */
+            const monthNames = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+
+            // Starts strictly on December 2026
+            let currentYear = 2026;
+            let currentMonth = 11; // 0-indexed (11 = December)
+            let selectedDate = null;
+            let monthNavClicks = 0;
+
+            const monthYearEl = document.getElementById('calendar-month-year');
+            const calendarGrid = document.getElementById('calendar-grid');
+            const selectedDateLabel = document.getElementById('selected-date-label');
+            const monthClicksLabel = document.getElementById('month-clicks-label');
+            const btnConfirmDob = document.getElementById('btn-confirm-dob');
+
+            function renderCalendar() {
+                monthYearEl.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+                calendarGrid.innerHTML = '';
+
+                const firstDayOfMonth = new Date(currentYear, currentMonth, 1).getDay();
+                const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+                // Leading empty slots
+                for (let i = 0; i < firstDayOfMonth; i++) {
+                    const empty = document.createElement('div');
+                    calendarGrid.appendChild(empty);
+                }
+
+                // Day buttons
+                for (let day = 1; day <= daysInMonth; day++) {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.textContent = day;
+
+                    const isSelected =
+                        selectedDate &&
+                        selectedDate.year === currentYear &&
+                        selectedDate.month === currentMonth &&
+                        selectedDate.day === day;
+
+                    btn.className = isSelected
+                        ? 'py-2 rounded-xl bg-amber-400 text-emerald-950 font-black text-sm shadow-md transition'
+                        : 'py-2 rounded-xl bg-emerald-950/60 hover:bg-emerald-800 text-emerald-100 font-semibold text-sm active:scale-95 transition';
+
+                    btn.addEventListener('click', () => {
+                        selectedDate = { year: currentYear, month: currentMonth, day };
+                        selectedDateLabel.innerHTML = `Selected: <strong class="text-amber-300">${monthNames[currentMonth].slice(0, 3)} ${day}, ${currentYear}</strong>`;
+                        btnConfirmDob.disabled = false;
+                        renderCalendar();
+                    });
+
+                    calendarGrid.appendChild(btn);
+                }
+            }
+
+            document.getElementById(
